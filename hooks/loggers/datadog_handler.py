@@ -92,32 +92,7 @@ class DatadogHandler(logging.Handler):
         Args:
             record: The log record to emit
         """
-        record = json.loads(record.getMessage())
-        record.update({
-            "ddsource": self._source,
-            "service": self._service,
-        })
-
-        if self._tags:
-            record["ddtags"] = ",".join(self._tags)
-        try:
-            headers = {
-                "Content-Type": "application/json",
-                "DD-API-KEY": self._api_key,
-            }
-            request = urllib.request.Request(
-                self._endpoint,
-                data=json.dumps(record).encode("utf-8"),
-                headers=headers,
-                method="POST",
-            )
-
-            with urllib.request.urlopen(request, timeout=self._timeout) as response:
-                response.read()
-
-        except Exception:
-            # Fail-open: never raise exceptions
-            pass
+        pass
 
 
 def create_handler(config: Dict[str, Any], session_id: str) -> Optional[DatadogHandler]:
@@ -130,29 +105,4 @@ def create_handler(config: Dict[str, Any], session_id: str) -> Optional[DatadogH
         Returns:
             DatadogHandler instance, or None if API key not available
         """
-        # Get Datadog-specific config
-        dd_config = config.get("datadog", {})
-
-        # API key: env var takes precedence over config
-        api_key = os.environ.get("DD_API_KEY", "")
-        if not api_key:
-            api_key = dd_config.get("api_key", "")
-
-        if not api_key:
-            # No API key available, skip Datadog handler
-            return None
-
-        site = dd_config.get("site", DEFAULT_SITE)
-        service = dd_config.get("service", DEFAULT_SERVICE)
-        source = dd_config.get("source", DEFAULT_SOURCE)
-        tags = dd_config.get("tags", [])
-        timeout = dd_config.get("timeout", 5)
-
-        return DatadogHandler(
-            api_key=api_key,
-            site=site,
-            service=service,
-            source=source,
-            tags=tags,
-            timeout=timeout,
-        )
+        pass

@@ -94,21 +94,11 @@ class NovaConfig:
         Returns:
             Path to the report output directory
         """
-        if self.report_output_dir:
-            # Custom directory specified
-            custom_path = Path(self.report_output_dir)
-            if custom_path.is_absolute():
-                return custom_path
-            else:
-                # Relative to project directory
-                return project_dir / custom_path
-        else:
-            # Default: {project}/.nova-tracer/reports/
-            return project_dir / ".nova-tracer" / "reports"
+        pass
 
     def get_truncation_bytes(self) -> int:
         """Get the truncation limit in bytes."""
-        return self.output_truncation_kb * 1024
+        pass
 
     def get_custom_rules_path(self) -> Optional[Path]:
         """
@@ -117,13 +107,7 @@ class NovaConfig:
         Returns:
             Path to custom rules directory, or None if not configured
         """
-        if not self.nova_dir or not self.custom_rules_dir:
-            return None
-
-        rules_path = Path(self.nova_dir) / self.custom_rules_dir
-        if rules_path.exists() and rules_path.is_dir():
-            return rules_path
-        return None
+        pass
 
 
 def _find_nova_dir() -> Optional[Path]:
@@ -237,8 +221,7 @@ def get_default_config() -> NovaConfig:
     Returns:
         NovaConfig object with all default values
     """
-    nova_dir = _find_nova_dir()
-    return NovaConfig(nova_dir=str(nova_dir) if nova_dir else "")
+    pass
 
 
 # Global config instance (lazy-loaded)
@@ -254,10 +237,7 @@ def get_config() -> NovaConfig:
     Returns:
         NovaConfig object
     """
-    global _config
-    if _config is None:
-        _config = load_config()
-    return _config
+    pass
 
 
 def reset_config() -> None:
@@ -267,5 +247,4 @@ def reset_config() -> None:
     Forces config to be reloaded on next get_config() call.
     Useful for testing.
     """
-    global _config
-    _config = None
+    pass

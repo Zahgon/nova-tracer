@@ -146,14 +146,7 @@ def check_protected_file(file_path: str) -> Optional[str]:
 
     Returns the reason if protected, None if allowed.
     """
-    if not file_path:
-        return None
-
-    for pattern, reason in PROTECTED_FILES:
-        if re.search(pattern, file_path):
-            return reason
-
-    return None
+    pass
 
 
 def check_dangerous_command(command: str) -> Optional[str]:
@@ -161,14 +154,7 @@ def check_dangerous_command(command: str) -> Optional[str]:
 
     Returns the reason if dangerous, None if safe.
     """
-    if not command:
-        return None
-
-    for pattern, reason in DANGEROUS_PATTERNS:
-        if re.search(pattern, command, re.IGNORECASE):
-            return reason
-
-    return None
+    pass
 
 
 def check_dangerous_content(content: str) -> Optional[str]:
@@ -176,64 +162,12 @@ def check_dangerous_content(content: str) -> Optional[str]:
 
     Returns the reason if dangerous, None if safe.
     """
-    if not content:
-        return None
-
-    for pattern, reason in DANGEROUS_CONTENT_PATTERNS:
-        if re.search(pattern, content, re.IGNORECASE | re.DOTALL):
-            return reason
-
-    return None
+    pass
 
 
 def main() -> None:
     """Main entry point for the PreToolUse hook."""
-    try:
-        # Read hook input from stdin
-        input_data = json.load(sys.stdin)
-    except (json.JSONDecodeError, Exception):
-        # Invalid input, fail open (allow)
-        sys.exit(0)
-
-    tool_name = input_data.get("tool_name", "")
-    tool_input = input_data.get("tool_input", {})
-
-    block_reason = None
-
-    # Check Bash commands
-    if tool_name == "Bash":
-        command = tool_input.get("command", "")
-        block_reason = check_dangerous_command(command)
-
-    # Check Write content and protected files
-    elif tool_name == "Write":
-        file_path = tool_input.get("file_path", "")
-        block_reason = check_protected_file(file_path)
-        if not block_reason:
-            content = tool_input.get("content", "")
-            block_reason = check_dangerous_content(content)
-
-    # Check Edit content and protected files
-    elif tool_name == "Edit":
-        file_path = tool_input.get("file_path", "")
-        block_reason = check_protected_file(file_path)
-        if not block_reason:
-            new_string = tool_input.get("new_string", "")
-            block_reason = check_dangerous_content(new_string)
-
-    if block_reason:
-        # Block the operation
-        output = {
-            "decision": "block",
-            "reason": f"[Nova-tracer] Blocked: {block_reason}"
-        }
-        print(json.dumps(output))
-        # Note: Telemetry logging disabled for performance - each hook is a new process
-        # and log_event() re-parses config + discovers plugins on every call
-        sys.exit(2)
-
-    # Allow the operation
-    sys.exit(0)
+    pass
 
 if __name__ == "__main__":
     main()

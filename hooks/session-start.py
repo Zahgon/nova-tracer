@@ -48,24 +48,7 @@ def parse_hook_input() -> Optional[Dict[str, Any]]:
     Returns:
         Parsed JSON dict or None if parsing fails
     """
-    try:
-        # Check if stdin has data
-        if sys.stdin.isatty():
-            logger.debug("No stdin input (interactive mode)")
-            return {}
-
-        content = sys.stdin.read()
-        if not content.strip():
-            logger.debug("Empty stdin input")
-            return {}
-
-        return json.loads(content)
-    except json.JSONDecodeError as e:
-        logger.warning(f"Invalid JSON input: {e}")
-        return None
-    except Exception as e:
-        logger.warning(f"Error reading stdin: {e}")
-        return None
+    pass
 
 
 def get_project_dir(hook_input: Optional[Dict[str, Any]]) -> str:
@@ -81,8 +64,7 @@ def get_project_dir(hook_input: Optional[Dict[str, Any]]) -> str:
     Returns:
         Absolute path to project directory
     """
-    # Use CLAUDE_PROJECT_DIR if available, fallback to cwd
-    return os.environ.get("CLAUDE_PROJECT_DIR", os.getcwd())
+    pass
 
 
 def handle_session_start(project_dir: str) -> bool:
@@ -99,35 +81,12 @@ def handle_session_start(project_dir: str) -> bool:
     Returns:
         True on success, False on failure (but never raises)
     """
-    try:
-        # AC2: Check for existing active session
-        active_session = get_active_session(project_dir)
-
-        if active_session:
-            # Session already active - resume mode
-            logger.debug(f"Resuming existing session: {active_session}")
-            return True
-
-        # AC1: Create new session
-        session_id = generate_session_id()
-        result = init_session_file(session_id, project_dir)
-
-        if result:
-            logger.debug(f"Session initialized: {session_id}")
-            return True
-        else:
-            logger.warning("Failed to initialize session file")
-            return False
-
-    except Exception as e:
-        logger.warning(f"Error in session start handler: {e}")
-        return False
+    pass
 
 
 def print_banner() -> None:
     """Print Nova-tracer protection active banner to stderr."""
-    banner = "\033[36m🛡️  Nova-tracer Active\033[0m"
-    print(banner, file=sys.stderr)
+    pass
 
 
 def main() -> None:
@@ -137,29 +96,7 @@ def main() -> None:
     Implements AC3: Fail-open error handling.
     Always exits with code 0 to never block Claude Code.
     """
-
-    try:
-        # Parse hook input from stdin
-        hook_input = parse_hook_input()
-        log_event(hook_input, "Session started")
-
-        # Get project directory
-        project_dir = get_project_dir(hook_input)
-
-        # Handle session start
-        success = handle_session_start(project_dir)
-
-        if success:
-            # Show banner to indicate NOVA is active
-            print_banner()
-        else:
-            logger.debug("Session start completed with warnings")
-
-    except Exception as e:
-        # AC3: Fail-open - log error but never crash
-        logger.error(f"Unexpected error in session-start hook: {e}")
-    # Always exit 0 - never block Claude Code operation
-    sys.exit(0)
+    pass
 
 
 if __name__ == "__main__":

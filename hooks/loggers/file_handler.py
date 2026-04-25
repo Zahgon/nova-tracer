@@ -36,33 +36,6 @@ def create_handler(config: Dict[str, Any], session_id: str) -> logging.Handler:
     Returns:
         Configured logging.FileHandler instance
     """
-    # Get file-specific configuration
-    file_config = config.get("file", {})
-    output_dir = file_config.get("output_dir", "")
-
-    # Determine output directory
-    if output_dir:
-        log_dir = Path(output_dir)
-        if not log_dir.is_absolute():
-            # Relative to project directory
-            project_dir = os.environ.get("CLAUDE_PROJECT_DIR", os.getcwd())
-            log_dir = Path(project_dir) / output_dir
-    else:
-        # Default: .nova-tracer/logs/
-        project_dir = os.environ.get("CLAUDE_PROJECT_DIR", os.getcwd())
-        log_dir = Path(project_dir) / ".nova-tracer" / "logs"
-
-    # Create directory if needed
-    log_dir.mkdir(parents=True, exist_ok=True)
-
-    # Create log file with session_id as filename
-    log_file = log_dir / f"{session_id}.log"
-
-
-    # Create and configure handler
-    handler = logging.FileHandler(log_file, encoding="utf-8")
-    handler.setLevel(logging.DEBUG)  # Let logger level control filtering
-
-    return handler
+    pass
 
 
